@@ -80,6 +80,13 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
         
         self.splitView.translatesAutoresizingMaskIntoConstraints = false
         self.view.addSubview(self.splitView)
+        
+        NSLayoutConstraint.activate([
+            self.splitView.leadingAnchor.constraint(equalTo: self.view.leadingAnchor),
+            self.splitView.trailingAnchor.constraint(equalTo: self.view.trailingAnchor),
+            self.splitView.topAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.topAnchor),
+            self.splitView.bottomAnchor.constraint(equalTo: self.view.bottomAnchor),
+        ])
     }
     
     

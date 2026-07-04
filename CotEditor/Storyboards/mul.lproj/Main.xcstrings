@@ -1939,6 +1939,18 @@
         }
       }
     },
+    "6G6-Q5-2G6.title" : {
+      "comment" : "Class = \"NSMenuItem\"; title = \"Live Search\"; ObjectID = \"6G6-Q5-2G6\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Live Search"
+          }
+        }
+      }
+    },
     "7NX-1r-Wq7.title" : {
       "comment" : "Class = \"NSMenuItem\"; title = \"Replace Quotes\"; ObjectID = \"7NX-1r-Wq7\";",
       "extractionState" : "extracted_with_value",

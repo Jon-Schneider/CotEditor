@@ -1051,6 +1051,12 @@ CA
                                                 <action selector="performTextFinderAction:" target="Ady-hI-5gd" id="hZQ-VJ-TKb"/>
                                             </connections>
                                         </menuItem>
+                                        <menuItem title="Live Search" id="6G6-Q5-2G6">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="showLiveSearch:" target="Ady-hI-5gd" id="QpW-2G-cmd"/>
+                                            </connections>
+                                        </menuItem>
                                         <menuItem title="Find Next" tag="2" keyEquivalent="g" id="NwE-Cf-L9F">
                                             <connections>
                                                 <action selector="performTextFinderAction:" target="Ady-hI-5gd" id="hcA-Ha-iw3"/>

@@ -558,7 +558,12 @@ struct FindMatchesCache {
         
         // found feedback
         if let result {
-            client.select(range: result.range)
+            if isIncremental {
+                client.selectedRange = result.range
+                client.scrollRangeToVisible(result.range)
+            } else {
+                client.select(range: result.range)
+            }
             client.showFindIndicator(for: result.range)
             
             if result.wrapped {

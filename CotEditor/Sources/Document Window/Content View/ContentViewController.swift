@@ -34,11 +34,23 @@ final class ContentViewController: NSSplitViewController {
     
     var documentViewController: DocumentViewController? {
         
-        self.splitViewItems.first?.viewController as? DocumentViewController
+        self.documentItem.viewController as? DocumentViewController
     }
     
     
     // MARK: Lifecycle
+    
+    private let findBarState = FindBarState()
+    private var findBarItem: NSSplitViewItem?
+    
+    private var documentItem: NSSplitViewItem {
+        
+        self.splitViewItems.last!
+    }
+    
+    private lazy var liveSearchBarViewController = LiveSearchBarViewController(state: self.findBarState) { [weak self] in
+        self?.dismissFindBar()
+    }
     
     init(document: DataDocument?) {
         
@@ -63,6 +75,13 @@ final class ContentViewController: NSSplitViewController {
         super.viewDidLoad()
         
         self.splitView.isVertical = false
+        
+        let findBarItem = NSSplitViewItem(viewController: self.liveSearchBarViewController)
+        findBarItem.canCollapse = true
+        findBarItem.isCollapsed = true
+        findBarItem.minimumThickness = 40
+        self.insertSplitViewItem(findBarItem, at: 0)
+        self.findBarItem = findBarItem
     }
     
     
@@ -75,6 +94,27 @@ final class ContentViewController: NSSplitViewController {
     }
     
     
+    override func validateUserInterfaceItem(_ item: any NSValidatedUserInterfaceItem) -> Bool {
+        
+        switch item.action {
+            case #selector(showLiveSearch):
+                return self.documentViewController?.focusedTextView != nil
+            default:
+                return super.validateUserInterfaceItem(item)
+        }
+    }
+    
+    
+    // MARK: Action Messages
+    
+    @IBAction func showLiveSearch(_ sender: Any?) {
+        
+        self.findBarState.present(.liveSearch)
+        self.findBarItem?.animator().isCollapsed = false
+        self.liveSearchBarViewController.prepare(for: .liveSearch)
+    }
+    
+    
     // MARK: Private Methods
     
     /// Updates the document in children.
@@ -82,7 +122,19 @@ final class ContentViewController: NSSplitViewController {
         
         guard oldDocument != self.document else { return }
         
-        self.splitViewItems[0] = NSSplitViewItem(viewController: .viewController(document: self.document))
+        self.splitViewItems[self.splitViewItems.count - 1] = NSSplitViewItem(viewController: .viewController(document: self.document))
+        
+        if self.documentViewController?.focusedTextView == nil {
+            self.dismissFindBar()
+        }
+    }
+    
+    
+    private func dismissFindBar() {
+        
+        self.findBarState.dismiss()
+        self.findBarItem?.animator().isCollapsed = true
+        self.view.window?.makeFirstResponderDiscardingMarkedText(self.documentViewController?.focusedTextView)
     }
 }
 
